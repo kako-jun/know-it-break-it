@@ -157,6 +157,18 @@ export const criteriaByDomain: Record<Domain, Criterion[]> = {
         en: ['Over-explained dialogue', 'Passive protagonist', 'Monotone panel layout'],
       },
     },
+    {
+      key: 'panel-layout',
+      label: { ja: 'コマ割り', en: 'Panel Layout' },
+      description: {
+        ja: '視線誘導とリズム。読者の目を意図した順序で動かす設計。',
+        en: 'Eye-tracking and rhythm. Designing the order in which readers see panels.',
+      },
+      examples: {
+        ja: ['ヒキの大コマ', 'モブシーンの密度', '見開き', 'タチキリ', '間'],
+        en: ['Hook panels', 'Mob density', 'Two-page spread', 'Bleed', 'Pacing space'],
+      },
+    },
   ],
   movie: [
     {
@@ -203,10 +215,16 @@ export function findCriterion(domain: Domain, key: string): Criterion | undefine
   return criteriaByDomain[domain].find((c) => c.key === key);
 }
 
-/** 記事 frontmatter の criteria[] を実体に解決する（不明 key は弾く） */
+/** 記事 frontmatter の criteria[] を実体に解決する（不明 key は warn して弾く） */
 export function resolveCriteria(domain: Domain, keys: string[] | undefined): Criterion[] {
   if (!keys?.length) return [];
   return keys
-    .map((key) => findCriterion(domain, key))
+    .map((key) => {
+      const found = findCriterion(domain, key);
+      if (!found) {
+        console.warn(`[criteria] unknown key "${key}" for domain "${domain}"`);
+      }
+      return found;
+    })
     .filter((c): c is Criterion => c !== undefined);
 }
