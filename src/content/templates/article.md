@@ -1,13 +1,37 @@
 ---
+# 記事タイトル
 title: ''
+# ドメイン: art | music | manzai | manga | movie
 domain: ''
-difficulty: ''
+# 難易度: beginner | intermediate | advanced
+difficulty: 'beginner'
+# 自由タグ（検索・関連記事の手がかり）
 tags: []
+# 言語: ja | en
 lang: 'ja'
+# 公開日
 publishedAt: 2024-01-01
+# 更新日（任意。更新したら入れる）
 updatedAt: 2024-01-01
+# 1〜2 文で記事の要約。一覧・SEO・description タグに使う
 description: ''
+# この記事が扱う評価軸（型）の key 配列。src/lib/criteria.ts を参照
+# 例: domain=manzai なら ['turning'] / ['turning', 'universality'] など
+criteria: []
+# クイズを記事に入れるか（実装は別 Issue で本格化）
+quiz:
+  enabled: false
 ---
+
+<!--
+記事フォーマットの正式仕様:
+  1. 導入        — なぜこのテーマが重要か。引きの一文を最初に。
+  2. 解説        — 核心概念を平易な言葉で。専門用語は必ず補足。
+  3. 具体例      — 引用ブロック・図・対話で「見える化」する。
+  4. クイズ      — 読者が能動的に考える。答え＋解説をすぐ下に。
+  5. まとめ      — 箇条書きで核心ポイント。次回予告・関連記事への誘導。
+sample.md / sample-en.md を参考にすること。
+-->
 
 ## 導入
 
@@ -22,6 +46,12 @@ description: ''
 ### サブセクション2
 
 （具体例や図説。できるだけ「見える化」して、読者の脳内にイメージを作る。）
+
+## 具体例
+
+> （引用ブロックで会話・作品の一部・実例を示す）
+
+（具体例をなぜ取り上げたのかを1段落で解説する。）
 
 ## クイズ
 

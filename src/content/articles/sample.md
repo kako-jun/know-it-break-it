@@ -7,6 +7,9 @@ lang: 'ja'
 publishedAt: 2024-01-15
 updatedAt: 2024-06-01
 description: '漫才の核心技法「転回」を、具体例とともに解説します。ボケとツッコミの関係性がどう変わるのか、型を知って笑いの武器にしましょう。'
+criteria: ['turning']
+quiz:
+  enabled: true
 ---
 
 ## 導入

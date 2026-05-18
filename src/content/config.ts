@@ -11,6 +11,19 @@ export const articles = defineCollection({
     publishedAt: z.date(),
     updatedAt: z.date().optional(),
     description: z.string(),
+    /**
+     * 評価軸（型）のキー配列。`src/lib/criteria.ts` の domain ごとの key と紐付く。
+     * 記事がどの「型」を扱っているかを構造化する。
+     */
+    criteria: z.array(z.string()).default([]),
+    /**
+     * クイズの有無フラグ。実装本体は別 Issue。schema は先に確保しておく。
+     */
+    quiz: z
+      .object({
+        enabled: z.boolean().default(false),
+      })
+      .optional(),
   }),
 });
 

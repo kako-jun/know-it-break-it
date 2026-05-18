@@ -7,6 +7,9 @@ lang: 'en'
 publishedAt: 2024-01-15
 updatedAt: 2024-06-01
 description: 'An explanation of the core manzai technique "Tenkai" (reversal) with concrete examples. Understand how the relationship between the straight man and the funny man changes, and turn the pattern into your weapon.'
+criteria: ['turning']
+quiz:
+  enabled: true
 ---
 
 ## Introduction
