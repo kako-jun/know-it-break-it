@@ -1,0 +1,80 @@
+---
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isJa = lang === 'ja';
+
+const family = [
+  { name: 'know-it-break-it', url: 'https://know-it-break-it.llll-ll.com', current: true },
+  { name: '大阪けんぽう', url: 'https://osaka-kenpo.llll-ll.com' },
+  { name: 'gilga', url: 'https://gilga.llll-ll.com' },
+  { name: 'break-and-shift', url: 'https://break-and-shift.llll-ll.com' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-stone-200 bg-stone-100/60">
+  <div class="max-w-5xl mx-auto px-4 py-10 text-sm text-stone-600">
+    <div class="grid gap-8 md:grid-cols-2">
+      <div>
+        <p class="font-serif text-stone-800 font-semibold mb-3">
+          {isJa ? 'ファミリー' : 'Family'}
+        </p>
+        <ul class="space-y-1.5">
+          {
+            family.map((site) => (
+              <li>
+                {site.current ? (
+                  <span class="text-stone-900 font-medium">{site.name}</span>
+                ) : (
+                  <a
+                    href={site.url}
+                    class="text-stone-700 hover:text-stone-900 underline decoration-stone-300 hover:decoration-stone-500"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {site.name}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-serif text-stone-800 font-semibold mb-3">
+          {isJa ? 'このサイトについて' : 'About'}
+        </p>
+        <ul class="space-y-1.5 text-stone-600">
+          <li>
+            {
+              isJa
+                ? 'No UGC — 投稿機能はありません。'
+                : 'No UGC — there is no user-submitted content.'
+            }
+          </li>
+          <li>
+            {
+              isJa
+                ? 'クイズの正解は静的データ。サーバーに保存されません。'
+                : 'Quiz answers are static. Nothing is stored on the server.'
+            }
+          </li>
+          <li>
+            {isJa ? '型を知って、武器にしろ。' : 'Know the rules. Then break them.'}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-stone-200 text-xs text-stone-500">
+      &copy; {year} kako-jun · Know It. Break It.
+    </div>
+  </div>
+</footer>

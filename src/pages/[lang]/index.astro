@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getStaticPathsForLang, type Locale } from '../../lib/i18n';
+import { getStaticPathsForLang, domainLabels, type Locale } from '../../lib/i18n';
+import { criteriaByDomain, type Domain } from '../../lib/criteria';
 
 export function getStaticPaths() {
   return getStaticPathsForLang();
@@ -8,6 +9,33 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Locale;
 const isJa = lang === 'ja';
+
+const domains: Domain[] = ['art', 'music', 'manzai', 'manga', 'movie'];
+
+const copy = {
+  ja: {
+    eyebrow: 'あたまのネジとはずしかた',
+    headline: '型を知って、武器にしろ。',
+    lede: 'プロが見ているポイントがある。それは言語化できる。一度言葉にしてしまえば、誰でも再現できるし、誰でも壊せる。',
+    domainsTitle: 'ドメイン',
+    domainsLede: '5 つの領域。それぞれに「型」がある。',
+    sampleCta: 'サンプル記事を読む',
+    listCta: '記事一覧へ',
+    sampleHref: '/ja/articles/sample/',
+  },
+  en: {
+    eyebrow: 'Know It. Break It.',
+    headline: 'Know the rules. Then break them.',
+    lede: 'Pros notice patterns. Those patterns can be put into words. Once named, anyone can reproduce them — and anyone can break them.',
+    domainsTitle: 'Domains',
+    domainsLede: 'Five fields. Each one has its own patterns.',
+    sampleCta: 'Read a Sample Article',
+    listCta: 'Browse Articles',
+    sampleHref: '/en/articles/sample/',
+  },
+} as const;
+
+const t = copy[lang];
 ---
 
 <BaseLayout
@@ -18,31 +46,92 @@ const isJa = lang === 'ja';
   lang={lang}
 >
   <main>
-    <section class="hero">
-      <h1>{isJa ? 'あたまのネジとはずしかた' : 'Know It. Break It.'}</h1>
-      <p class="tagline">Know It. Break It.</p>
-      <p class="description">
-        {
-          isJa
-            ? 'プロが見ているポイントがある。それは言語化できる。型を知って、武器にしろ。'
-            : 'There are points that pros look at. They can be verbalized. Know the rules. Then break them.'
-        }
-      </p>
+    <!-- Hero -->
+    <section class="relative">
+      <div class="max-w-5xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28">
+        <p class="text-xs md:text-sm tracking-[0.25em] uppercase text-stone-500 mb-6">
+          {t.eyebrow}
+        </p>
+        <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight text-stone-900 mb-8">
+          {t.headline}
+        </h1>
+        <p class="text-lg md:text-xl text-stone-700 max-w-2xl leading-relaxed mb-10">
+          {t.lede}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`/${lang}/articles/`}
+            class="inline-flex items-center px-5 py-2.5 bg-stone-900 text-stone-50 text-sm font-medium hover:bg-stone-700 transition-colors rounded-sm"
+          >
+            {t.listCta}
+          </a>
+          <a
+            href={t.sampleHref}
+            class="inline-flex items-center px-5 py-2.5 border border-stone-400 text-stone-800 text-sm font-medium hover:bg-stone-100 transition-colors rounded-sm"
+          >
+            {t.sampleCta}
+          </a>
+        </div>
+      </div>
+      <!-- 朱色のアクセント -->
+      <div aria-hidden="true" class="absolute bottom-0 left-0 h-1 w-24 bg-red-700"></div>
     </section>
 
-    <section class="domains">
-      <h2>{isJa ? 'ドメイン' : 'Domains'}</h2>
-      <ul>
-        <li>{isJa ? '美術（構図・象徴・色彩）' : 'Art (Composition, Symbolism, Color)'}</li>
-        <li>{isJa ? '音楽（コード進行・転調・外し）' : 'Music (Chord Progression, Modulation)'}</li>
-        <li>{isJa ? '漫才（転回・普遍性・タイムオーバー）' : 'Comedy (Turning, Universality)'}</li>
-        <li>{isJa ? '漫画（編集者の評価軸・持ち込みの壁）' : "Manga (Editor's Criteria)"}</li>
-        <li>{isJa ? '映画（ストーリー構造）' : 'Film (Story Structure)'}</li>
-      </ul>
+    <!-- Domains -->
+    <section class="bg-white border-y border-stone-200">
+      <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+        <div class="mb-10">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-2">
+            {t.domainsTitle}
+          </h2>
+          <p class="text-stone-600 text-sm md:text-base">{t.domainsLede}</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {
+            domains.map((domain) => {
+              const criteria = criteriaByDomain[domain];
+              return (
+                <article class="border border-stone-200 bg-stone-50/60 p-6 hover:border-stone-400 hover:bg-stone-50 transition-colors">
+                  <h3 class="font-serif text-xl font-bold text-stone-900 mb-4">
+                    {domainLabels[lang][domain]}
+                  </h3>
+                  <ul class="space-y-3">
+                    {criteria.map((c) => (
+                      <li>
+                        <p class="text-stone-900 font-medium text-sm mb-0.5">{c.label[lang]}</p>
+                        <p class="text-stone-600 text-xs leading-relaxed">{c.description[lang]}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
     </section>
 
-    <section class="cta">
-      <a href={`/${lang}/articles/`}>{isJa ? '記事一覧を見る' : 'View Articles'}</a>
+    <!-- 末尾 CTA -->
+    <section class="bg-stone-50">
+      <div class="max-w-3xl mx-auto px-4 py-16 md:py-20 text-center">
+        <p class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-6">
+          {isJa ? '読む → 真似る → 壊す。' : 'Read. Imitate. Break.'}
+        </p>
+        <p class="text-stone-700 mb-8 max-w-xl mx-auto leading-relaxed">
+          {
+            isJa
+              ? '入門記事を一本ずつ読んで、型を一つずつ手に入れる。あとは自由に壊せばいい。'
+              : 'Read one article at a time. Pick up one pattern at a time. Then break them however you like.'
+          }
+        </p>
+        <a
+          href={`/${lang}/articles/`}
+          class="inline-flex items-center px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium hover:bg-stone-700 transition-colors rounded-sm"
+        >
+          {t.listCta}
+        </a>
+      </div>
     </section>
   </main>
 </BaseLayout>
